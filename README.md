@@ -1,82 +1,82 @@
-# Edu Multi-Orquestador
+# Edu Multi-Orchestrator
 
-Backend y web app para experimentar con patrones de agentes de IA aplicados a educacion: tutor socratico con memoria, evaluacion multiagente, practica iterativa, refinamiento progresivo, debate multiperspectiva e investigacion guiada.
+A backend and web application for experimenting with AI agent patterns in education: Socratic tutoring with memory, multi-agent assessment, iterative practice, progressive refinement, multi-perspective debate, and guided research.
 
-El proyecto esta escrito en Python y expone una API FastAPI con streaming SSE para una experiencia de chat en tiempo real. Incluye observabilidad con Langfuse, memoria corta con Redis y memoria larga opcional con Qdrant.
+The project is written in Python and exposes a FastAPI backend with Server-Sent Events (SSE) streaming for real-time chat experiences. It includes optional observability with Langfuse, short-term session state with Redis, and long-term pedagogical memory with local JSON or Qdrant.
 
-## Caracteristicas Tecnicas
+## Technical Features
 
-- **FastAPI** como backend HTTP.
-- **Server-Sent Events (SSE)** para streaming de respuestas del tutor.
-- **Anthropic SDK** con `messages.stream(...)` para tokens nativos en vivo.
-- **Patron ReAct** con herramientas SymPy para consultas matematicas cuando corresponde.
-- **Memoria de sesion** en Redis, con fallback local en memoria para desarrollo.
-- **Memoria pedagogica a largo plazo** en JSON local o Qdrant.
-- **Observabilidad Langfuse v4** para trazas, generaciones y scores educativos.
-- **Frontend estatico integrado** servido por FastAPI en `/app/`.
-- **Render Markdown + MathJax** para respuestas con formulas LaTeX.
-- **Docker Compose** para levantar API, Redis y Qdrant.
+- **FastAPI** HTTP backend.
+- **Server-Sent Events (SSE)** for streaming tutor responses.
+- **Anthropic SDK** using `messages.stream(...)` for native live token streaming.
+- **ReAct-style loop** with SymPy tools for mathematical queries when needed.
+- **Session state** stored in Redis, with an in-memory fallback for local development.
+- **Long-term pedagogical memory** backed by local JSON or Qdrant.
+- **Langfuse v4 observability** for traces, generations, token usage, and educational scores.
+- **Integrated static frontend** served by FastAPI at `/app/`.
+- **Markdown + MathJax rendering** for LaTeX formulas and structured educational answers.
+- **Docker Compose** setup for API, Redis, and Qdrant.
 
-## Estructura
+## Project Structure
 
 ```text
-api/                  FastAPI, schemas, estado y servicios SSE
-core/                 Cliente LLM, pipeline, memoria y observabilidad
-patterns/             Patrones de agentes educativos
-web/                  Web app estatica integrada
-main.py               Menu CLI interactivo de demos
-docker-compose.yml    API + Redis + Qdrant
-Dockerfile.api        Imagen de backend
-API_FASTAPI.md        Guia de uso de la API
+api/                  FastAPI app, schemas, state management, and SSE services
+core/                 LLM client, pipeline primitives, memory, and observability
+patterns/             Educational agent patterns
+web/                  Integrated static web app
+main.py               Interactive CLI demo menu
+docker-compose.yml    API + Redis + Qdrant services
+Dockerfile.api        Backend container image
+API_FASTAPI.md        FastAPI usage guide
 ```
 
-## Patrones Incluidos
+## Included Agent Patterns
 
-- **P01 Tutor Individual / Tutor con Memoria**
-  Chat socratico multi-turno, herramientas matematicas y memoria pedagogica.
+- **P01 Individual Tutor / Tutor with Memory**  
+  Multi-turn Socratic chat, mathematical tools, and pedagogical memory.
 
-- **P02 Evaluacion Secuencial**
-  Agentes especializados para formato, contenido, gramatica, plagio y sintesis final.
+- **P02 Sequential Assessment**  
+  Specialized agents for format, content, grammar, plagiarism heuristics, and final synthesis.
 
-- **P04 Practica Iterativa**
-  Bucle de dominio con racha de respuestas correctas y evaluacion con SymPy.
+- **P04 Iterative Practice**  
+  Mastery loop based on consecutive correct answers and SymPy-assisted evaluation.
 
-- **P06 Refinamiento Progresivo**
-  Iteraciones de mejora de documentos/proyectos hasta alcanzar un umbral de calidad.
+- **P06 Progressive Refinement**  
+  Iterative improvement of documents or projects until a quality threshold is reached.
 
-- **P07 Coordinador**
-  Clasificacion de materia y enrutamiento a tutores especializados.
+- **P07 Coordinator**  
+  Subject classification and routing to specialized tutors.
 
-- **P09 Debate Multiperspectiva**
-  Simulacion de debate entre agentes con roles diferenciados.
+- **P09 Multi-Perspective Debate**  
+  Debate simulation between agents with differentiated roles.
 
-- **P10 ReAct Investigacion Guiada**
-  Investigacion paso a paso con herramientas y razonamiento iterativo.
+- **P10 Guided ReAct Research**  
+  Step-by-step research flow with tools and iterative reasoning.
 
-## Requisitos
+## Requirements
 
 - Python 3.12+
-- Cuenta/API key de Anthropic
-- Opcional: Redis
-- Opcional: Qdrant
-- Opcional: Langfuse
+- Anthropic API key
+- Optional: Redis
+- Optional: Qdrant
+- Optional: Langfuse
 
-Instalar dependencias:
+Install dependencies:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-## Configuracion
+## Configuration
 
-Copiar `.env.example` a `.env`:
+Copy `.env.example` to `.env`:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Variables principales:
+Main environment variables:
 
 ```env
 ANTHROPIC_API_KEY=sk-ant-...
@@ -94,15 +94,15 @@ QDRANT_URL=http://localhost:6333
 QDRANT_API_KEY=
 ```
 
-## Ejecutar en Local
+## Running Locally
 
-Backend + web app:
+Start the backend and integrated web app:
 
 ```powershell
 .venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Abrir:
+Open the web app:
 
 ```text
 http://127.0.0.1:8000/app/
@@ -114,7 +114,7 @@ Health check:
 http://127.0.0.1:8000/health
 ```
 
-En Windows/OneDrive, si `--reload` falla por `watchfiles`, usar el comando sin reload. Alternativa:
+On Windows/OneDrive, if `--reload` fails because of `watchfiles`, run the server without reload. Alternative reload command:
 
 ```powershell
 $env:WATCHFILES_FORCE_POLLING="true"
@@ -127,36 +127,36 @@ $env:WATCHFILES_FORCE_POLLING="true"
 docker compose up --build
 ```
 
-Servicios:
+Services:
 
 - API: `http://localhost:8000`
 - Redis: `localhost:6379`
 - Qdrant: `http://localhost:6333`
 
-## Endpoints Principales
+## Main API Endpoints
 
 ### `GET /health`
 
-Devuelve estado del backend y backend de sesion activo.
+Returns backend status and the active session-state backend.
 
 ### `POST /api/v1/tutor/chat/stream`
 
-Chat streaming del tutor con memoria.
+Streams a response from the tutor with memory.
 
-Body:
+Request body:
 
 ```json
 {
   "student_id": "demo_001",
   "session_id": "session_001",
   "student_name": "Maria",
-  "subject": "historia",
-  "level": "secundario",
-  "message": "Quiero entender la Revolucion Francesa"
+  "subject": "history",
+  "level": "secondary school",
+  "message": "I want to understand the French Revolution"
 }
 ```
 
-Eventos SSE:
+SSE events:
 
 - `status`
 - `token`
@@ -165,7 +165,7 @@ Eventos SSE:
 
 ### `POST /api/v1/tutor/session/end`
 
-Finaliza una sesion, extrae insights pedagogicos y actualiza memoria.
+Finalizes a tutoring session, extracts pedagogical insights, and updates long-term memory.
 
 ```json
 {
@@ -174,31 +174,31 @@ Finaliza una sesion, extrae insights pedagogicos y actualiza memoria.
 }
 ```
 
-## Observabilidad
+## Observability
 
-La integracion Langfuse registra:
+The Langfuse integration records:
 
-- trazas por sesion;
-- generaciones Anthropic;
-- tokens de entrada/salida;
-- scores educativos de patrones evaluativos;
-- metadata como `student_id`, `session_id`, `patron` y endpoint.
+- session-level traces;
+- Anthropic generations;
+- input/output token usage;
+- educational scores for assessment-oriented patterns;
+- metadata such as `student_id`, `session_id`, `patron`, and endpoint.
 
-Si no hay credenciales Langfuse configuradas, la app funciona igual sin observabilidad remota.
+If Langfuse credentials are not configured, the application still runs normally without remote observability.
 
-## Seguridad y Datos Locales
+## Security and Local Data
 
-El repositorio ignora:
+The repository ignores:
 
 - `.env`
 - `.venv/`
 - `memoria/`
 - `qdrant_storage/`
 - `redis_data/`
-- caches y logs
+- caches and logs
 
-No subir claves ni memorias reales de estudiantes al repositorio.
+Do not commit API keys or real student memory data.
 
-## Estado del Proyecto
+## Current Status
 
-Este repositorio es una base funcional para pasar de scripts de agentes educativos a una arquitectura de backend escalable. El primer flujo web implementado es el Tutor con Memoria; el resto de patrones ya existe como logica reutilizable y puede exponerse como endpoints/pantallas adicionales.
+This repository is a functional foundation for moving from educational agent scripts to a scalable backend architecture. The first implemented web flow is the Tutor with Memory. The remaining patterns already exist as reusable domain logic and can be exposed later as additional endpoints and frontend screens.
