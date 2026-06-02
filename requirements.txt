@@ -1,0 +1,9 @@
+anthropic>=0.40.0
+python-dotenv>=1.0.0
+sympy>=1.12
+qdrant-client[fastembed]>=1.9.0
+langfuse>=4.0.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+gunicorn>=22.0.0
+redis>=5.0.0
