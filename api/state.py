@@ -14,11 +14,19 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def empty_session_state(student_id: str, session_id: str, student_name: str | None = None) -> dict[str, Any]:
+def empty_session_state(
+    student_id: str,
+    session_id: str,
+    student_name: str | None = None,
+    subject: str | None = None,
+    level: str | None = None,
+) -> dict[str, Any]:
     return {
         "student_id": student_id,
         "session_id": session_id,
         "student_name": student_name or "Estudiante",
+        "subject": subject or "la materia que el estudiante elija",
+        "level": level or "secundario o universitario inicial",
         "historial": [],
         "historial_sesion_texto": [],
         "turns": 0,

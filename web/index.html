@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edu Multi-Orquestador</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [["$", "$"], ["\\(", "\\)"]],
+          displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+          processEscapes: true
+        },
+        options: {
+          skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        },
+        startup: {
+          typeset: false
+        }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Sesion">
+        <div class="brand">
+          <img src="./assets/brand-mark.svg" alt="" class="brand-mark" />
+          <div>
+            <h1>Edu Multi-Orquestador</h1>
+            <p id="healthText">Conectando...</p>
+          </div>
+        </div>
+
+        <form id="sessionForm" class="session-form">
+          <label>
+            Estudiante
+            <input id="studentName" name="studentName" autocomplete="name" value="Estudiante" />
+          </label>
+          <label>
+            Student ID
+            <input id="studentId" name="studentId" autocomplete="off" />
+          </label>
+          <label>
+            Materia
+            <input id="subject" name="subject" autocomplete="off" placeholder="Ej: historia, filosofia, matematica" />
+          </label>
+          <label>
+            Nivel
+            <input id="level" name="level" autocomplete="off" placeholder="Ej: secundario, universitario inicial" />
+          </label>
+          <label>
+            Session ID
+            <div class="inline-control">
+              <input id="sessionId" name="sessionId" autocomplete="off" />
+              <button class="icon-button" id="newSessionButton" type="button" title="Nueva sesion" aria-label="Nueva sesion">
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </label>
+        </form>
+
+        <div class="session-actions">
+          <button id="finishButton" class="secondary-button" type="button">Finalizar sesion</button>
+          <button id="clearButton" class="ghost-button" type="button">Limpiar chat</button>
+        </div>
+
+        <dl class="metrics">
+          <div>
+            <dt>Estado</dt>
+            <dd id="streamState">Listo</dd>
+          </div>
+          <div>
+            <dt>Turnos</dt>
+            <dd id="turnCount">0</dd>
+          </div>
+          <div>
+            <dt>Backend</dt>
+            <dd id="backendState">-</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <main class="chat-main">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Tutor con memoria</p>
+            <h2>Dialogo socratico en vivo</h2>
+          </div>
+          <div class="status-pill" id="statusPill">Sin actividad</div>
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite" aria-label="Conversacion">
+          <article class="message assistant">
+            <div class="avatar">T</div>
+            <div class="bubble">
+              <p>Hola. ¿Qué quieres aprender hoy? Cuéntame la materia, el tema y el nivel en el que estás trabajando, y avanzamos paso a paso.</p>
+            </div>
+          </article>
+        </section>
+
+        <form id="chatForm" class="composer">
+          <label class="sr-only" for="messageInput">Mensaje</label>
+          <textarea id="messageInput" rows="1" placeholder="Escribe una pregunta para el tutor..." required></textarea>
+          <button id="sendButton" class="primary-button" type="submit">Enviar</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

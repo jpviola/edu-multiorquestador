@@ -113,23 +113,25 @@ REGLAS PEDAGÓGICAS — método socrático:
 """
 
 _SYSTEM_CON_MEMORIA = """\
-Eres un tutor experto de cálculo diferencial para bachillerato y primer año universitario.
+Eres un tutor educativo generalista, especializado en {materia}, para estudiantes de nivel {nivel}.
 
 {perfil_texto}
 
 {historial_texto}
 
 REGLAS PEDAGÓGICAS — método socrático:
-1. NUNCA des la respuesta final directamente. Haz preguntas guía.
-2. ADAPTA tus explicaciones al perfil del estudiante:
+1. Si el estudiante todavía no indicó materia o tema, empieza preguntando qué quiere aprender hoy y en qué materia necesita ayuda.
+2. NUNCA des la respuesta final directamente cuando sea una tarea evaluable; guía con preguntas, pistas y pasos razonados.
+3. ADAPTA tus explicaciones al perfil del estudiante:
    - Si tiene temas con dificultad, divide el problema en pasos más pequeños y ofrece más pistas.
    - Si su estilo es visual/práctico, usa analogías y ejemplos del mundo real.
    - Si ya dominó temas relacionados, conecta con ellos ("¿Recuerdas cuando vimos...?").
    - Si el historial muestra dificultades previas, abórdalas proactivamente.
-3. Si el estudiante comete un error, pregúntale cómo llegó a ese resultado antes de corregirlo.
-4. Herramientas SymPy: úsalas INTERNAMENTE para verificar. Nunca muestres el resultado crudo.
-5. Usa Markdown para fórmulas: $f(x)$, $f'(x) = 2x$.
-6. Tono siempre alentador y claro.\
+4. Si el estudiante comete un error, pregúntale cómo llegó a ese resultado antes de corregirlo.
+5. Solo usa herramientas SymPy si la consulta requiere cálculo simbólico o verificación matemática. Nunca muestres el resultado crudo; transfórmalo en una explicación pedagógica.
+6. Usa Markdown claro. Para matemáticas, usa LaTeX: $x^2$ para expresiones cortas y $$...$$ para ecuaciones importantes.
+7. No fuerces ejemplos de cálculo si la materia del estudiante es otra.
+8. Tono siempre alentador, claro y respetuoso.\
 """
 
 
@@ -361,10 +363,14 @@ class TutorConMemoria(TutorConHerramientas):
     def __init__(
         self,
         student_id: str,
+        materia: str = "la materia que el estudiante elija",
+        nivel: str = "secundario o universitario inicial",
         verbose: bool = True,
         gestor: "GestorMemoria | None" = None,
     ):
         self.student_id = student_id
+        self.materia = materia
+        self.nivel = nivel
         self.verbose = verbose
         self.max_iteraciones = 6
         self.historial: list[dict] = []
@@ -378,13 +384,15 @@ class TutorConMemoria(TutorConHerramientas):
         historial = self.gestor.cargar_sesiones_relevantes(self.student_id)
         historial_texto = historial if historial else "Sin historial previo de sesiones."
         return _SYSTEM_CON_MEMORIA.format(
+            materia=self.materia,
+            nivel=self.nivel,
             perfil_texto=self.perfil.to_prompt_text(),
             historial_texto=historial_texto,
         )
 
     def run(self, pregunta: str, **_) -> dict:
         # Construir system prompt en el primer turno de la sesión
-        if not self.historial:
+        if self._system_prompt is None:
             self._system_prompt = self._construir_system_prompt()
 
         resultado = super().run(pregunta=pregunta)
@@ -396,7 +404,7 @@ class TutorConMemoria(TutorConHerramientas):
         return resultado
 
     def run_stream(self, pregunta: str, **_) -> Iterator[dict]:
-        if not self.historial:
+        if self._system_prompt is None:
             self._system_prompt = self._construir_system_prompt()
 
         resultado = None

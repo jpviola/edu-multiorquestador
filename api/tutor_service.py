@@ -37,6 +37,8 @@ def _build_memory_manager() -> GestorMemoria:
 def _hydrate_tutor(state: dict[str, Any]) -> TutorConMemoria:
     tutor = TutorConMemoria(
         student_id=state["student_id"],
+        materia=state.get("subject") or "la materia que el estudiante elija",
+        nivel=state.get("level") or "secundario o universitario inicial",
         verbose=False,
         gestor=_build_memory_manager(),
     )
@@ -114,7 +116,13 @@ def _run_tutor_stream_sync(
 async def stream_tutor_response(request: TutorChatRequest, store: SessionStore) -> AsyncIterator[str]:
     state = await store.get(request.session_id)
     if state is None:
-        state = empty_session_state(request.student_id, request.session_id, request.student_name)
+        state = empty_session_state(
+            request.student_id,
+            request.session_id,
+            request.student_name,
+            request.subject,
+            request.level,
+        )
     elif state.get("student_id") != request.student_id:
         yield sse(TutorSSEEvent(
             type="error",
@@ -122,6 +130,13 @@ async def stream_tutor_response(request: TutorChatRequest, store: SessionStore) 
             metadata={"session_id": request.session_id},
         ))
         return
+    else:
+        if request.student_name:
+            state["student_name"] = request.student_name
+        if request.subject:
+            state["subject"] = request.subject
+        if request.level:
+            state["level"] = request.level
 
     yield sse(TutorSSEEvent(
         type="status",

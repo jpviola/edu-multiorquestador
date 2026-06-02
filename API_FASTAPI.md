@@ -20,6 +20,12 @@ python -m pip install -r requirements.txt
 python -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
+Web app:
+
+```text
+http://127.0.0.1:8000/app/
+```
+
 Health check:
 
 ```powershell
@@ -55,6 +61,8 @@ Body:
   "student_id": "demo_001",
   "session_id": "sesion_demo_001",
   "student_name": "Maria",
+  "subject": "historia",
+  "level": "secundario",
   "message": "No entiendo la regla de la cadena."
 }
 ```
@@ -81,6 +89,8 @@ const response = await fetch("http://127.0.0.1:8000/api/v1/tutor/chat/stream", {
     student_id: "demo_001",
     session_id: "sesion_demo_001",
     student_name: "Maria",
+    subject: "matematica",
+    level: "secundario",
     message: "No entiendo la regla de la cadena."
   })
 });
